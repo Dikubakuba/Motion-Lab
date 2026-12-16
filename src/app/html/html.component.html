@@ -1,0 +1,51 @@
+<aside class="sidebar" aria-label="Navigation principale">
+  <a class="brand" routerLink="/accueil" aria-label="Motion Lab, accueil">
+    <!-- <span style="color: #b8f36c" class="brand-mark"
+        ><span></span><span></span><span></span
+      ></span> -->
+    <br /><br /><br />
+    <section style="position: absolute; z-index: 999">
+      <span style="color: #b8f36c" class="brand-mark"
+        ><span></span><span></span><span></span></span
+      >motion<span style="color: #b8f36c">lab</span>
+    </section>
+  </a>
+  <div class="sidebar-label">APPRENTISSAGE</div>
+  <nav
+    style="overflow-y: scroll"
+    class="lesson-nav"
+    aria-label="Leçons d'animation"
+  >
+    <button class="lesson-link" type="button" *ngFor="let i of lecons; let index = index"
+      [class.active]="currentLesson === index" (click)="selectLesson(index)">
+      <span class="nav-number"> {{ i.id }} </span>
+      <span class="nav-title"> {{ i.short }} </span>
+      <span class="nav-check">✓</span>
+    </button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="progress-card">
+      <div class="progress-top"><span>Ton parcours</span><strong></strong></div>
+      <div class="progress-track">
+        <span></span>
+      </div>
+      <p>Explore les animations, une étape à la fois.</p>
+    </div>
+    <div class="sidebar-note">
+      <span class="status-dot"></span> Un terrain de jeu pour le CSS
+    </div>
+  </div>
+</aside>
+<!--  -->
+<footer class="fixed-footer">
+  <a class="footer-brand" routerLink="/accueil" aria-label="Motion Lab, accueil">
+    <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span>motion<span>lab</span></span>
+  </a>
+  <p>Un terrain de jeu pour apprendre en mouvement.</p>
+  <nav aria-label="Liens de pied de page">
+    <a routerLink="/accueil">Atelier CSS</a>
+    <a routerLink="/html">Cours HTML</a>
+  </nav>
+  <span class="footer-status"><i></i> Parcours interactif</span>
+</footer>

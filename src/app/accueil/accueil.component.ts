@@ -121,7 +121,7 @@ export class AccueilComponent implements OnInit, OnDestroy {
   ];
   // Declaration des variables pour le composant AccueilComponent
   currentIndex = 0;
-  iteration = '1';
+  iteration = 'infinite';
   duration = 1.2;
   delay = 0;
   direction = 'normal';
@@ -176,7 +176,7 @@ export class AccueilComponent implements OnInit, OnDestroy {
     };
   }
   get cssCode(): string {
-    return `${this.currentLesson.keyframes}\n\n.demo-object {\n  animation-name: ${this.animationName};\n  animation-duration: ${this.duration.toFixed(1)}s;\n  animation-timing-function: ${this.currentLesson.easing};\n  animation-delay: ${this.delay.toFixed(1)}s;\n  animation-iteration-count: ${this.iteration};\n  animation-direction: ${this.direction};\n}`;
+    return `${this.currentLesson.keyframes}\n\n.demo-object {\n  animation-name: ${this.animationName};\n  animation-duration: ${this.duration.toFixed(1)}s;\n  animation-timing-function: ${this.currentLesson.easing};\n  animation-delay: ${this.delay.toFixed(1)}s;\n  animation-iteration-count: ${this.iteration};\n  animation-direction: ${this.direction};\n  animation-fill-mode: both;\n}`;
   }
   get totalDuration(): string {
     return this.iteration === 'infinite'
@@ -302,4 +302,7 @@ export class AccueilComponent implements OnInit, OnDestroy {
       url: '',
     },
   ];
+  kbd() {
+    this.selectLesson(this.currentIndex + 1);
+  }
 }

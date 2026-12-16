@@ -17,6 +17,14 @@
         >motion<span style="color: #b8f36c" class="brand-light">lab</span></span
       >
     </a>
+    <div class="sidebar-label technology-heading">TECHNOLOGIES</div>
+    <nav class="technology-nav" aria-label="Formations par technologie">
+      <a routerLink="/apprendre/html"><span class="technology-dot" style="background:#e88753"></span><span>HTML</span></a>
+      <a routerLink="/apprendre/css"><span class="technology-dot" style="background:#708ce3"></span><span>CSS</span></a>
+      <a routerLink="/apprendre/javascript"><span class="technology-dot" style="background:#b69a3c"></span><span>JavaScript</span></a>
+      <a routerLink="/apprendre/typescript"><span class="technology-dot" style="background:#5674c8"></span><span>TypeScript</span></a>
+      <a routerLink="/apprendre/angular"><span class="technology-dot" style="background:#c75a65"></span><span>Angular</span></a>
+    </nav>
     <div class="sidebar-label">APPRENTISSAGE</div>
     <nav class="lesson-nav" aria-label="Leçons d'animation">
       <button
@@ -71,7 +79,7 @@
       </div>
       <div class="topbar-right">
         <span class="keyboard-hint"
-          ><kbd>⌘</kbd> + <kbd>K</kbd> pour explorer</span
+          ><kbd (click)="kbd()">⌘</kbd> + <kbd>K</kbd> pour explorer</span
         ><span
           ><img
             (click)="menu()"
@@ -213,11 +221,14 @@
               <div class="timeline">
                 <span
                   [style.width]="progressWidth"
-                  [style.transition]="
-                    iteration === 'infinite'
-                      ? 'width ' + duration + 's linear'
-                      : 'width ' + (duration + delay) + 's linear'
-                  "
+                  [style.animation-name]="animationEnabled ? 'timeline-progress' : 'none'"
+                  [style.animation-duration]="duration + 's'"
+                  [style.animation-delay]="delay + 's'"
+                  [style.animation-iteration-count]="iteration"
+                  [style.animation-direction]="direction"
+                  [style.animation-timing-function]="currentLesson.easing"
+                  [style.animation-fill-mode]="'both'"
+                  [style.animation-play-state]="isPaused ? 'paused' : 'running'"
                 ></span>
               </div>
             </div>
@@ -370,13 +381,14 @@
   {{ toast }}
 </div>
 <footer class="fixed-footer">
-  <section class="parent-div-foot">
-    <div class="div-foot">
-      <span class="footer-dot"></span>
-      <section class="footer-dots">
-        <span class="footer-dot" *ngFor="let dot of [1, 2, 3, 4, 5, 6]"></span>
-      </section>
-      <span class="footer-dot"></span>
-    </div>
-  </section>
+  <a class="footer-brand" routerLink="/accueil" aria-label="Motion Lab, accueil">
+    <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span>motion<span>lab</span></span>
+  </a>
+  <p>Un terrain de jeu pour apprendre en mouvement.</p>
+  <nav aria-label="Liens de pied de page">
+    <a routerLink="/accueil">Atelier CSS</a>
+    <a routerLink="/html">Cours HTML</a>
+  </nav>
+  <span class="footer-status"><i></i> Parcours interactif</span>
 </footer>

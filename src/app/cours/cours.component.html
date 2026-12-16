@@ -1,0 +1,73 @@
+<div class="course-shell">
+  <aside class="course-sidebar" aria-label="Navigation des formations">
+    <a class="course-brand" routerLink="/accueil" aria-label="Motion Lab, accueil">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>motion<span>lab</span></span>
+    </a>
+
+    <div class="side-heading">TECHNOLOGIES</div>
+    <nav class="technology-list" aria-label="Choisir une technologie">
+      <a *ngFor="let key of courseKeys" [routerLink]="['/apprendre', key]"
+        [class.active]="technology === key">
+        <span class="tech-dot" [style.background]="courses[key].color"></span>
+        <span>{{ courses[key].name }}</span>
+        <span class="tech-arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
+
+    <div class="side-heading lesson-heading">LEÇONS · {{ course.shortName | uppercase }}</div>
+    <nav class="lesson-list" aria-label="Leçons de la formation">
+      <button *ngFor="let item of course.lessons; let index = index" type="button"
+        [class.active]="currentLesson === index" (click)="selectLesson(index)">
+        <span class="lesson-index">{{ (index + 1).toString().padStart(2, '0') }}</span>
+        <span class="lesson-name">{{ item.title }}</span>
+        <span class="lesson-done" *ngIf="completed.includes(index)" aria-label="Terminée">✓</span>
+      </button>
+    </nav>
+
+    <div class="side-progress">
+      <div><span>Ton parcours</span><strong>{{ completed.length }}/{{ course.lessons.length }}</strong></div>
+      <div class="progress-track"><span [style.width.%]="progress"></span></div>
+      <p>Chaque étape te rapproche de la maîtrise.</p>
+    </div>
+  </aside>
+
+  <main class="course-main">
+    <header class="course-topbar">
+      <a routerLink="/accueil">← Atelier Motion Lab</a>
+      <span><i [style.background]="course.color"></i> FORMATION {{ course.shortName | uppercase }}</span>
+    </header>
+
+    <section class="course-hero">
+      <div class="course-eyebrow"><span [style.background]="course.color"></span> APPRENDRE, PRATIQUER, PROGRESSER</div>
+      <h1>Maîtriser <span [style.color]="course.color">{{ course.name }}</span></h1>
+      <p>{{ course.intro }}</p>
+    </section>
+
+    <section class="lesson-card" aria-live="polite">
+      <div class="lesson-card-head">
+        <span class="lesson-count">LEÇON {{ (currentLesson + 1).toString().padStart(2, '0') }} / {{ course.lessons.length.toString().padStart(2, '0') }}</span>
+        <button type="button" class="complete-button" [class.done]="completed.includes(currentLesson)" (click)="toggleComplete()">
+          <span>{{ completed.includes(currentLesson) ? '✓' : '+' }}</span>
+          {{ completed.includes(currentLesson) ? 'Leçon terminée' : 'Marquer comme terminée' }}
+        </button>
+      </div>
+      <h2>{{ lesson.title }}</h2>
+      <p class="lesson-summary">{{ lesson.summary }}</p>
+      <p class="lesson-explanation">{{ lesson.explanation }}</p>
+      <div class="example-card">
+        <div class="example-head"><span><i></i><i></i><i></i></span><strong>EXEMPLE DE CODE</strong><span>{{ course.shortName }}</span></div>
+        <pre><code>{{ lesson.code }}</code></pre>
+      </div>
+      <div class="lesson-navigation">
+        <button type="button" [disabled]="currentLesson === 0" (click)="selectLesson(currentLesson - 1)">← Leçon précédente</button>
+        <button type="button" [disabled]="currentLesson === course.lessons.length - 1" (click)="selectLesson(currentLesson + 1)">Leçon suivante →</button>
+      </div>
+    </section>
+
+    <footer class="course-footer">
+      <span>Fait pour apprendre en mouvement.</span>
+      <nav aria-label="Navigation de pied de page"><a routerLink="/accueil">Atelier CSS</a><a routerLink="/apprendre/html">HTML</a><a routerLink="/apprendre/javascript">JavaScript</a></nav>
+    </footer>
+  </main>
+</div>
